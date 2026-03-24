@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSIS Official - Maroon Cream</title>
+    <style>
+        :root {
+            --maroon: #800000;
+            --cream-bg: #FFF8E7;
+            --cream-card: #FFFFFF;
+            --gold: #D4AF37;
+            --text: #333;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--cream-bg); color: var(--text); scroll-behavior: smooth; overflow-x: hidden; }
+        
+        /* Navbar & Hamburger */
+        nav { 
+            background: var(--maroon); padding: 15px 20px; position: fixed; width: 100%; top: 0; 
+            z-index: 1000; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold);
+        }
+        .logo-nav { color: var(--cream-bg); font-weight: bold; font-size: 1rem; }
+        
+        .nav-links { 
+            position: absolute; top: 60px; right: -100%; background: var(--maroon); 
+            width: 75%; height: 100vh; display: flex; flex-direction: column; 
+            padding: 30px 20px; gap: 20px; transition: 0.4s; border-left: 2px solid var(--gold);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+        }
+        .nav-links.active { right: 0; }
+        .nav-links a { color: var(--cream-bg); text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .nav-links a.drive-btn { color: var(--gold); border: 1px solid var(--gold); padding: 10px; border-radius: 5px; text-align: center; }
+
+        .hamburger { cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+        .hamburger div { width: 25px; height: 3px; background: var(--cream-bg); border-radius: 5px; }
+
+        /* Header */
+        header { background: var(--maroon); color: var(--cream-bg); padding: 120px 20px 60px; text-align: center; border-bottom: 8px double var(--gold); }
+        
+        .container { max-width: 1100px; margin: auto; padding: 20px; }
+
+        /* Slider & ID Card Style */
+        .dept-title { background: var(--maroon); color: white; padding: 8px 15px; border-radius: 5px; display: inline-block; margin-top: 35px; font-size: 0.85rem; border-left: 5px solid var(--gold); font-weight: bold; }
+        .slider-container { display: flex; overflow-x: auto; gap: 15px; padding: 15px 5px; scrollbar-width: none; }
+        .slider-container::-webkit-scrollbar { display: none; }
+
+        .card { flex: 0 0 180px; background: var(--cream-card); padding: 12px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid #ddd; display: flex; flex-direction: column; }
+        .photo-id { width: 100%; height: 230px; background: #f0f0f0; border-radius: 8px; margin-bottom: 12px; border: 1px solid #eee; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+        .photo-id img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .name { font-size: 0.85rem; font-weight: bold; color: var(--maroon); margin-bottom: 4px; display: block; text-transform: uppercase; }
+        .role { font-size: 0.6rem; background: var(--maroon); color: white; padding: 2px 6px; border-radius: 4px; margin-bottom: 10px; display: inline-block; font-weight: bold; }
+        .motto { font-size: 0.65rem; font-style: italic; color: #555; border-top: 1px solid #eee; padding-top: 10px; margin-top: auto; line-height: 1.3; }
+
+        /* Sections */
+        .section { background: white; padding: 60px 20px; margin-top: 40px; border-top: 5px solid var(--gold); border-radius: 30px 30px 0 0; }
+        .box { background: var(--cream-bg); padding: 25px; border-radius: 15px; margin-bottom: 20px; border-left: 6px solid var(--maroon); }
+        .foto-box { width: 100%; height: 250px; background: #ddd; border-radius: 15px; display: flex; align-items: center; justify-content: center; border: 4px solid var(--maroon); margin: 20px 0; font-weight: bold; color: #888; background-size: cover; background-position: center; }
+
+        /* Arsip Grid */
+        .archive-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 20px; }
+        .drive-card { background: white; border: 2px solid var(--maroon); padding: 15px; border-radius: 12px; display: flex; align-items: center; text-decoration: none; color: var(--maroon); transition: 0.3s; }
+        .drive-card:hover { background: var(--maroon); color: white; transform: translateY(-3px); }
+        .drive-icon { font-size: 1.5rem; margin-right: 15px; }
+        .drive-info h4 { margin: 0; font-size: 0.85rem; text-transform: uppercase; }
+
+        footer { text-align: center; padding: 40px; background: var(--maroon); color: white; font-size: 0.8rem; border-top: 3px solid var(--gold); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-nav">OSIS [NAMA SEKOLAH]</div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+    </div>
+    <div class="nav-links" id="navLinks">
+        <a href="#beranda" onclick="toggleMenu()">Beranda</a>
+        <a href="#anggota" onclick="toggleMenu()">Anggota OSIS</a>
+        <a href="#tentang" onclick="toggleMenu()">Visi & Misi</a>
+        <a href="#foto" onclick="toggleMenu()">Foto Bersama</a>
+        <a href="#sejarah" onclick="toggleMenu()">Sejarah</a>
+        <a href="https://drive.google.com" target="_blank" class="drive-btn">📁 Buka Google Drive</a>
+    </div>
+</nav>
+
+<header id="beranda">
+    <h1>KABINET OSIS</h1>
+    <p>Masa Bakti 2024 - 2025</p>
+</header>
+
+<div class="container" id="anggota">
+    <h2 style="text-align:center; color: var(--maroon);">Struktur Pengurus</h2>
+
+    <!-- INTI -->
+    <div class="dept-title">PENGURUS HARIAN</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA KETUA</span><span class="role">Ketua Umum</span><p class="motto">"Motto Hidup Di Sini..."</p></div>
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA WAKIL</span><span class="role">Wakil Ketua</span><p class="motto">"Motto Hidup Di Sini..."</p></div>
+    </div>
+
+    <!-- 7 DEPARTEMEN -->
+    <div class="dept-title">1. KEAGAMAAN</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA ANGGOTA</span><span class="role">Kadep</span><p class="motto">"Motto Hidup..."</p></div>
+    </div>
+
+    <div class="dept-title">2. PBN</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA ANGGOTA</span><span class="role">Kadep</span><p class="motto">"Motto Hidup..."</p></div>
+    </div>
+
+    <div class="dept-title">3. POLHUKAM</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA ANGGOTA</span><span class="role">Kadep</span><p class="motto">"Motto Hidup..."</p></div>
+    </div>
+
+    <div class="dept-title">4. KOMINFO</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA ANGGOTA</span><span class="role">Kadep</span><p class="motto">"Motto Hidup..."</p></div>
+    </div>
+
+    <div class="dept-title">5. KWU</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA ANGGOTA</span><span class="role">Kadep</span><p class="motto">"Motto Hidup..."</p></div>
+    </div>
+
+    <div class="dept-title">6. ORKES</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA ANGGOTA</span><span class="role">Kadep</span><p class="motto">"Motto Hidup..."</p></div>
+    </div>
+
+    <div class="dept-title">7. KEMENDIKBUD</div>
+    <div class="slider-container">
+        <div class="card"><div class="photo-id">👤</div><span class="name">NAMA ANGGOTA</span><span class="role">Kadep</span><p class="motto">"Motto Hidup..."</p></div>
+    </div>
+</div>
+
+<div class="section" id="tentang">
+    <div class="container">
+        <h2>Visi & Misi</h2>
+        <div class="box"><h3>Visi</h3><p>"Isi Visi OSIS di sini..."</p></div>
+        <div class="box"><h3>Misi</h3><p>1. Isi misi pertama.<br>2. Isi misi kedua.</p></div>
+    </div>
+</div>
+
+<div class="section" id="foto">
+    <div class="container">
+        <h2>Foto Bersama</h2>
+        <div class="foto-box">FOTO BERSAMA OSIS</div>
+    </div>
+</div>
+
+<div class="section" id="sejarah" style="background: var(--cream-bg); border-radius:0;">
+    <div class="container">
+        <h2>Sejarah OSIS</h2>
+        <div class="box" style="background: white;">
+            <p>Didirikan pada tahun..., OSIS ini bertujuan untuk...</p>
+        </div>
+    </div>
+</div>
+
+<div class="section" id="arsip">
+    <div class="container">
+        <h2 style="text-align: center;">📂 Pusat Arsip Digital</h2>
+        <div class="archive-grid">
+            <a href="GANTI_LINK_DRIVE_1" target="_blank" class="drive-card">
+                <div class="drive-icon">📁</div>
+                <div class="drive-info"><h4>Maulif Nabi</h4><p>Klik untuk membuka Google Drive</p></div>
+            </a>
+                        <a href="https://drive.google.com/drive/folders/17eCm4uWBWx-WS6BlTFBO8fW8yVN6yX1q" target="_blank" class="drive-card">
+                <div class="drive-icon">📁</div>
+                <div class="drive-info"><h4>Isra Miraj </h4><p>Klik untuk membuka Google Drive</p></div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer>&copy; 2024 OSIS [NAMA SEKOLAH]</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('navLinks').classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
